@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Agenda Escolar</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/accessibility.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="dashboard-page">
+    <!-- Skip link para navegación por teclado -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    
+    <div class="container">
+        <!-- Header con navegación -->
+        <header role="banner">
+            <nav aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="dashboard.html" aria-current="page" class="nav-link">Dashboard</a></li>
+                    <li><a href="tareas.html" class="nav-link">Tareas</a></li>
+                    <li>
+                        <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar entre modo claro y oscuro">
+                            <i class="fas fa-moon" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="user-header">
+                <div class="user-info">
+                    <div class="user-avatar" aria-hidden="true">👨‍🎓</div>
+                    <div>
+                        <h1>Bienvenido, <span id="user-name">Estudiante</span></h1>
+                        <p class="user-email" id="user-email">estudiante@demo.com</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn-secondary" aria-label="Notificaciones (3 nuevas)">
+                        <i class="fas fa-bell" aria-hidden="true"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="btn-secondary" aria-label="Configuración">
+                        <i class="fas fa-cog" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content" role="main">
+            <!-- Estadísticas rápidas -->
+            <section class="stats-section" aria-labelledby="stats-title">
+                <h2 id="stats-title" class="sr-only">Estadísticas rápidas</h2>
+                <div class="stats-grid">
+                    <div class="stat-card" role="region" aria-labelledby="pending-tasks-title">
+                        <h3 id="pending-tasks-title"><i class="fas fa-tasks" aria-hidden="true"></i> Tareas Pendientes</h3>
+                        <p class="stat-number" id="pending-tasks-count">4</p>
+                        <p class="stat-desc">Por completar esta semana</p>
+                    </div>
+                    <div class="stat-card" role="region" aria-labelledby="next-class-title">
+                        <h3 id="next-class-title"><i class="fas fa-clock" aria-hidden="true"></i> Próxima Clase</h3>
+                        <p class="stat-number" id="next-class-time">10:30 AM</p>
+                        <p class="stat-desc">Matemáticas - Sala 204</p>
+                    </div>
+                    <div class="stat-card" role="region" aria-labelledby="grades-title">
+                        <h3 id="grades-title"><i class="fas fa-chart-line" aria-hidden="true"></i> Promedio</h3>
+                        <p class="stat-number" id="average-grade">8.5</p>
+                        <p class="stat-desc">Basado en 5 materias</p>
+                    </div>
+                    <div class="stat-card" role="region" aria-labelledby="attendance-title">
+                        <h3 id="attendance-title"><i class="fas fa-user-check" aria-hidden="true"></i> Asistencia</h3>
+                        <p class="stat-number" id="attendance-percentage">95%</p>
+                        <p class="stat-desc">Este semestre</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contenido principal en dos columnas -->
+            <div class="dashboard-content">
+                <!-- Columna izquierda: Tareas y Calendario -->
+                <div class="dashboard-column">
+                    <!-- Tareas próximas -->
+                    <section class="card" aria-labelledby="upcoming-tasks-title">
+                        <div class="card-header">
+                            <h2 id="upcoming-tasks-title"><i class="fas fa-calendar-day" aria-hidden="true"></i> Tareas Próximas</h2>
+                            <a href="tareas.html" class="btn-link">Ver todas</a>
+                        </div>
+                        <div class="card-body">
+                            <ul class="task-list" aria-label="Lista de tareas próximas">
+                                <li class="task-item priority-high">
+                                    <div class="task-info">
+                                        <h3 class="task-title">Matemáticas: Ejercicios de álgebra</h3>
+                                        <p class="task-due">Vence: <time datetime="2023-10-15">15 Oct 2023</time></p>
+                                    </div>
+                                    <button class="task-action" aria-label="Marcar como completada">
+                                        <i class="far fa-circle" aria-hidden="true"></i>
+                                    </button>
+                                </li>
+                                <li class="task-item priority-medium">
+                                    <div class="task-info">
+                                        <h3 class="task-title">Historia: Leer capítulo 5</h3>
+                                        <p class="task-due">Vence: <time datetime="2023-10-16">16 Oct 2023</time></p>
+                                    </div>
+                                    <button class="task-action" aria-label="Marcar como completada">
+                                        <i class="far fa-circle" aria-hidden="true"></i>
+                                    </button>
+                                </li>
+                                <li class="task-item priority-low">
+                                    <div class="task-info">
+                                        <h3 class="task-title">Inglés: Presentación oral</h3>
+                                        <p class="task-due">Vence: <time datetime="2023-10-22">22 Oct 2023</time></p>
+                                    </div>
+                                    <button class="task-action" aria-label="Marcar como completada">
+                                        <i class="far fa-circle" aria-hidden="true"></i>
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <!-- Calendario -->
+                    <section class="card" aria-labelledby="calendar-title">
+                        <div class="card-header">
+                            <h2 id="calendar-title"><i class="fas fa-calendar-alt" aria-hidden="true"></i> Calendario</h2>
+                            <div class="calendar-nav">
+                                <button class="calendar-nav-btn" aria-label="Mes anterior">
+                                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                                </button>
+                                <span class="current-month">Octubre 2023</span>
+                                <button class="calendar-nav-btn" aria-label="Mes siguiente">
+                                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="calendar-grid" role="grid" aria-label="Calendario de octubre 2023">
+                                <!-- Encabezados de días -->
+                                <div class="calendar-day-header" role="columnheader">Lun</div>
+                                <div class="calendar-day-header" role="columnheader">Mar</div>
+                                <div class="calendar-day-header" role="columnheader">Mié</div>
+                                <div class="calendar-day-header" role="columnheader">Jue</div>
+                                <div class="calendar-day-header" role="columnheader">Vie</div>
+                                <div class="calendar-day-header" role="columnheader">Sáb</div>
+                                <div class="calendar-day-header" role="columnheader">Dom</div>
+                                
+                                <!-- Días del calendario -->
+                                <!-- Solo muestra algunos días como ejemplo -->
+                                <div class="calendar-day" role="gridcell">25</div>
+                                <div class="calendar-day" role="gridcell">26</div>
+                                <div class="calendar-day" role="gridcell">27</div>
+                                <div class="calendar-day" role="gridcell">28</div>
+                                <div class="calendar-day" role="gridcell">29</div>
+                                <div class="calendar-day" role="gridcell">30</div>
+                                <div class="calendar-day" role="gridcell">1</div>
+                                <!-- ... más días ... -->
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Columna derecha: Horario y Notas -->
+                <div class="dashboard-column">
+                    <!-- Horario de clases -->
+                    <section class="card" aria-labelledby="schedule-title">
+                        <div class="card-header">
+                            <h2 id="schedule-title"><i class="fas fa-clock" aria-hidden="true"></i> Horario Semanal</h2>
+                            <button class="btn-link" aria-expanded="false" aria-controls="schedule-details">
+                                Ver detalles
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="schedule" role="table" aria-label="Horario semanal de clases">
+                                <div class="schedule-row" role="row">
+                                    <div class="schedule-day" role="cell"><strong>Lunes</strong></div>
+                                    <div class="schedule-classes" role="cell">
+                                        <span class="class-tag">Matemáticas</span>
+                                        <span class="class-tag">Historia</span>
+                                        <span class="class-tag">Ciencias</span>
+                                    </div>
+                                </div>
+                                <div class="schedule-row" role="row">
+                                    <div class="schedule-day" role="cell"><strong>Martes</strong></div>
+                                    <div class="schedule-classes" role="cell">
+                                        <span class="class-tag">Literatura</span>
+                                        <span class="class-tag">Inglés</span>
+                                        <span class="class-tag">Educación Física</span>
+                                    </div>
+                                </div>
+                                <div class="schedule-row" role="row">
+                                    <div class="schedule-day" role="cell"><strong>Miércoles</strong></div>
+                                    <div class="schedule-classes" role="cell">
+                                        <span class="class-tag">Matemáticas</span>
+                                        <span class="class-tag">Ciencias</span>
+                                        <span class="class-tag">Arte</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Notas rápidas -->
+                    <section class="card" aria-labelledby="notes-title">
+                        <div class="card-header">
+                            <h2 id="notes-title"><i class="fas fa-sticky-note" aria-hidden="true"></i> Notas Rápidas</h2>
+                            <button class="btn-link" id="add-note-btn" aria-label="Agregar nueva nota">
+                                <i class="fas fa-plus" aria-hidden="true"></i> Agregar
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="notes-container">
+                                <div class="note">
+                                    <h3 class="note-title">Recordatorio importante</h3>
+                                    <p class="note-content">Traer calculadora científica para la clase de matemáticas del miércoles.</p>
+                                    <p class="note-meta">Creada: <time datetime="2023-10-10">10 Oct 2023</time></p>
+                                </div>
+                                <div class="note">
+                                    <h3 class="note-title">Ideas para proyecto</h3>
+                                    <p class="note-content">Investigación sobre energías renovables para el proyecto de ciencias.</p>
+                                    <p class="note-meta">Creada: <time datetime="2023-10-08">8 Oct 2023</time></p>
+                                </div>
+                            </div>
+                            
+                            <!-- Formulario para nueva nota (oculto por defecto) -->
+                            <form id="new-note-form" class="note-form" hidden>
+                                <div class="form-group">
+                                    <label for="note-title">Título:</label>
+                                    <input type="text" id="note-title" name="note-title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="note-content">Contenido:</label>
+                                    <textarea id="note-content" name="note-content" rows="3" required></textarea>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn-primary">Guardar</button>
+                                    <button type="button" id="cancel-note-btn" class="btn-secondary">Cancelar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </section>
+
+                    <!-- Accesibilidad rápida -->
+                    <section class="card accessibility-card" aria-labelledby="accessibility-tools-title">
+                        <div class="card-header">
+                            <h2 id="accessibility-tools-title"><i class="fas fa-universal-access" aria-hidden="true"></i> Herramientas de Accesibilidad</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="accessibility-tools">
+                                <button class="tool-btn" id="increase-text-btn" aria-label="Aumentar tamaño de texto">
+                                    <i class="fas fa-text-height" aria-hidden="true"></i>
+                                    <span>Aumentar texto</span>
+                                </button>
+                                <button class="tool-btn" id="decrease-text-btn" aria-label="Disminuir tamaño de texto">
+                                    <i class="fas fa-text-height fa-rotate-180" aria-hidden="true"></i>
+                                    <span>Disminuir texto</span>
+                                </button>
+                                <button class="tool-btn" id="high-contrast-btn" aria-label="Alternar alto contraste">
+                                    <i class="fas fa-adjust" aria-hidden="true"></i>
+                                    <span>Alto contraste</span>
+                                </button>
+                                <button class="tool-btn" id="read-page-btn" aria-label="Leer página en voz alta">
+                                    <i class="fas fa-volume-up" aria-hidden="true"></i>
+                                    <span>Leer página</span>
+                                </button>
+                            </div>
+                            <p class="accessibility-note">
+                                <small>Estas herramientas mejoran la accesibilidad pero no reemplazan las funciones de accesibilidad de tu dispositivo.</small>
+                            </p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+
+        <footer role="contentinfo">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Accesibilidad</h3>
+                    <p>Este sitio cumple con WCAG 2.2 Nivel AA</p>
+                    <p>Relación de contraste: ≥ 4.5:1</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navegación por teclado</h3>
+                    <ul>
+                        <li><kbd>Alt + 1</kbd> - Ir al contenido principal</li>
+                        <li><kbd>Alt + 2</kbd> - Ir al pie de página</li>
+                        <li><kbd>Alt + T</kbd> - Cambiar tema</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="tareas.html">Gestión de tareas</a></li>
+                        <li><a href="#main-content">Volver arriba</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Agenda Escolar Accesible - Proyecto educativo</p>
+                <p class="wcag-badge">
+                    <i class="fas fa-universal-access" aria-hidden="true"></i>
+                    Conformidad WCAG 2.2 AA
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/main.js"></script>
+    <script src="scripts/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Tareas - Agenda Escolar</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/accessibility.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="tasks-page">
+    <!-- Skip link para navegación por teclado -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    
+    <div class="container">
+        <!-- Header con navegación -->
+        <header role="banner">
+            <nav aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                    <li><a href="tareas.html" aria-current="page" class="nav-link">Tareas</a></li>
+                    <li>
+                        <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar entre modo claro y oscuro">
+                            <i class="fas fa-moon" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="page-header">
+                <h1><i class="fas fa-tasks" aria-hidden="true"></i> Gestión de Tareas</h1>
+                <p class="subtitle">Organiza y gestiona todas tus tareas escolares</p>
+            </div>
+        </header>
+
+        <main id="main-content" role="main">
+            <!-- Barra de herramientas -->
+            <section class="tools-section" aria-labelledby="tools-title">
+                <h2 id="tools-title" class="sr-only">Herramientas de gestión de tareas</h2>
+                <div class="tools-grid">
+                    <div class="search-container">
+                        <label for="task-search" class="sr-only">Buscar tareas</label>
+                        <div class="search-input-wrapper">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <input type="search" 
+                                   id="task-search" 
+                                   placeholder="Buscar tareas por nombre, materia o fecha..."
+                                   aria-label="Buscar tareas">
+                        </div>
+                    </div>
+                    
+                    <div class="filter-controls">
+                        <div class="filter-group">
+                            <label for="filter-status">Filtrar por estado:</label>
+                            <select id="filter-status" aria-label="Filtrar por estado de tarea">
+                                <option value="all">Todas las tareas</option>
+                                <option value="pending">Pendientes</option>
+                                <option value="completed">Completadas</option>
+                                <option value="overdue">Vencidas</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <label for="filter-priority">Filtrar por prioridad:</label>
+                            <select id="filter-priority" aria-label="Filtrar por prioridad de tarea">
+                                <option value="all">Todas las prioridades</option>
+                                <option value="high">Alta prioridad</option>
+                                <option value="medium">Prioridad media</option>
+                                <option value="low">Baja prioridad</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button id="new-task-btn" class="btn-primary" aria-label="Crear nueva tarea">
+                            <i class="fas fa-plus" aria-hidden="true"></i> Nueva Tarea
+                        </button>
+                        
+                        <button id="bulk-actions-btn" class="btn-secondary" aria-label="Acciones en lote">
+                            <i class="fas fa-layer-group" aria-hidden="true"></i> Acciones en lote
+                        </button>
+                        
+                        <button id="export-btn" class="btn-secondary" aria-label="Exportar tareas">
+                            <i class="fas fa-download" aria-hidden="true"></i> Exportar
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Estadísticas de tareas -->
+            <section class="task-stats" aria-labelledby="stats-title">
+                <h2 id="stats-title" class="sr-only">Estadísticas de tareas</h2>
+                <div class="stats-container">
+                    <div class="stat-item" role="status" aria-live="polite">
+                        <div class="stat-icon total-tasks">
+                            <i class="fas fa-tasks" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total de Tareas</h3>
+                            <p class="stat-number" id="total-tasks">12</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item" role="status" aria-live="polite">
+                        <div class="stat-icon pending-tasks">
+                            <i class="fas fa-clock" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Pendientes</h3>
+                            <p class="stat-number" id="pending-tasks">8</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item" role="status" aria-live="polite">
+                        <div class="stat-icon completed-tasks">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Completadas</h3>
+                            <p class="stat-number" id="completed-tasks">4</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item" role="status" aria-live="polite">
+                        <div class="stat-icon overdue-tasks">
+                            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Vencidas</h3>
+                            <p class="stat-number" id="overdue-tasks">2</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vista de tareas: Lista y Calendario -->
+            <div class="tasks-view-container">
+                <!-- Panel izquierdo: Lista de tareas -->
+                <section class="tasks-list-section" aria-labelledby="tasks-list-title">
+                    <div class="section-header">
+                        <h2 id="tasks-list-title">Lista de Tareas</h2>
+                        <div class="view-toggle">
+                            <button id="list-view-btn" class="view-btn active" aria-label="Ver como lista (actualmente activo)">
+                                <i class="fas fa-list" aria-hidden="true"></i>
+                            </button>
+                            <button id="grid-view-btn" class="view-btn" aria-label="Ver como cuadrícula">
+                                <i class="fas fa-th" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Lista de tareas -->
+                    <div class="tasks-container" id="tasks-container">
+                        <!-- Tarea 1 -->
+                        <article class="task-card priority-high" role="article" aria-labelledby="task-1-title">
+                            <div class="task-card-header">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="task-1" class="task-checkbox-input">
+                                    <label for="task-1" class="sr-only">Marcar tarea como completada: Ejercicios de álgebra</label>
+                                </div>
+                                <div class="task-main-info">
+                                    <h3 id="task-1-title" class="task-title">Matemáticas: Ejercicios de álgebra</h3>
+                                    <div class="task-meta">
+                                        <span class="task-subject">
+                                            <i class="fas fa-book" aria-hidden="true"></i> Matemáticas
+                                        </span>
+                                        <span class="task-due">
+                                            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                            <time datetime="2023-10-15">Vence: 15 Oct 2023</time>
+                                        </span>
+                                        <span class="task-priority">
+                                            <i class="fas fa-flag" aria-hidden="true"></i> Alta prioridad
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-card-body">
+                                <p class="task-description">
+                                    Completar ejercicios 1-20 del capítulo 3 sobre ecuaciones cuadráticas.
+                                    Incluir procedimiento completo.
+                                </p>
+                                
+                                <div class="task-tags">
+                                    <span class="tag">Capítulo 3</span>
+                                    <span class="tag">Ecuaciones</span>
+                                    <span class="tag">Para entregar</span>
+                                </div>
+                            </div>
+                            
+                            <div class="task-card-footer">
+                                <div class="task-actions">
+                                    <button class="task-action-btn edit-task" aria-label="Editar tarea">
+                                        <i class="fas fa-edit" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="task-action-btn delete-task" aria-label="Eliminar tarea">
+                                        <i class="fas fa-trash" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="task-action-btn share-task" aria-label="Compartir tarea">
+                                        <i class="fas fa-share" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <div class="task-status">
+                                    <span class="status-badge pending">Pendiente</span>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <!-- Tarea 2 -->
+                        <article class="task-card priority-medium" role="article" aria-labelledby="task-2-title">
+                            <div class="task-card-header">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="task-2" class="task-checkbox-input" checked>
+                                    <label for="task-2" class="sr-only">Marcar tarea como no completada: Ensayo sobre poesía</label>
+                                </div>
+                                <div class="task-main-info">
+                                    <h3 id="task-2-title" class="task-title">Literatura: Ensayo sobre poesía</h3>
+                                    <div class="task-meta">
+                                        <span class="task-subject">
+                                            <i class="fas fa-book" aria-hidden="true"></i> Literatura
+                                        </span>
+                                        <span class="task-due">
+                                            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                            <time datetime="2023-10-18">Entregado: 18 Oct 2023</time>
+                                        </span>
+                                        <span class="task-priority">
+                                            <i class="fas fa-flag" aria-hidden="true"></i> Prioridad media
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-card-body">
+                                <p class="task-description">
+                                    Ensayo de 1000 palabras sobre la evolución de la poesía moderna.
+                                    Analizar al menos 3 poetas contemporáneos.
+                                </p>
+                                
+                                <div class="task-tags">
+                                    <span class="tag">Ensayo</span>
+                                    <span class="tag">Poesía</span>
+                                    <span class="tag">Completado</span>
+                                </div>
+                            </div>
+                            
+                            <div class="task-card-footer">
+                                <div class="task-actions">
+                                    <button class="task-action-btn edit-task" aria-label="Editar tarea">
+                                        <i class="fas fa-edit" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="task-action-btn delete-task" aria-label="Eliminar tarea">
+                                        <i class="fas fa-trash" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="task-action-btn share-task" aria-label="Compartir tarea">
+                                        <i class="fas fa-share" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <div class="task-status">
+                                    <span class="status-badge completed">Completado</span>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <!-- Tarea 3 -->
+                        <article class="task-card priority-low" role="article" aria-labelledby="task-3-title">
+                            <div class="task-card-header">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="task-3" class="task-checkbox-input">
+                                    <label for="task-3" class="sr-only">Marcar tarea como completada: Presentación oral</label>
+                                </div>
+                                <div class="task-main-info">
+                                    <h3 id="task-3-title" class="task-title">Inglés: Presentación oral</h3>
+                                    <div class="task-meta">
+                                        <span class="task-subject">
+                                            <i class="fas fa-book" aria-hidden="true"></i> Inglés
+                                        </span>
+                                        <span class="task-due">
+                                            <i class="fas fa-calendar-alt" aria-hidden="true"></i>
+                                            <time datetime="2023-10-22">Vence: 22 Oct 2023</time>
+                                        </span>
+                                        <span class="task-priority">
+                                            <i class="fas fa-flag" aria-hidden="true"></i> Baja prioridad
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-card-body">
+                                <p class="task-description">
+                                    Preparar presentación de 10 minutos sobre la cultura británica.
+                                    Incluir diapositivas y notas para el discurso.
+                                </p>
+                                
+                                <div class="task-tags">
+                                    <span class="tag">Presentación</span>
+                                    <span class="tag">Inglés</span>
+                                    <span class="tag">En progreso</span>
+                                </div>
+                            </div>
+                            
+                            <div class="task-card-footer">
+                                <div class="task-actions">
+                                    <button class="task-action-btn edit-task" aria-label="Editar tarea">
+                                        <i class="fas fa-edit" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="task-action-btn delete-task" aria-label="Eliminar tarea">
+                                        <i class="fas fa-trash" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="task-action-btn share-task" aria-label="Compartir tarea">
+                                        <i class="fas fa-share" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <div class="task-status">
+                                    <span class="status-badge pending">Pendiente</span>
+                                </div>
+                            </div>
+                        </article>
+                        
+                        <!-- Tarea 4 (Vencida) -->
+                        <article class="task-card priority-high overdue" role="article" aria-labelledby="task-4-title">
+                            <div class="task-card-header">
+                                <div class="task-checkbox">
+                                    <input type="checkbox" id="task-4" class="task-checkbox-input">
+                                    <label for="task-4" class="sr-only">Marcar tarea como completada: Proyecto de laboratorio</label>
+                                </div>
+                                <div class="task-main-info">
+                                    <h3 id="task-4-title" class="task-title">Ciencias: Proyecto de laboratorio</h3>
+                                    <div class="task-meta">
+                                        <span class="task-subject">
+                                            <i class="fas fa-book" aria-hidden="true"></i> Ciencias
+                                        </span>
+                                        <span class="task-due">
+                                            <i class="fas fa-calendar-times" aria-hidden="true"></i>
+                                            <time datetime="2023-10-10">Vencido: 10 Oct 2023</time>
+                                        </span>
+                                        <span class="task-priority">
+                                            <i class="fas fa-flag" aria-hidden="true"></i> Alta prioridad
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="task-card-body">
+                                <p class="task-description">
+                                    Completar informe del experimento de reacciones químicas.
+                                    Incluir hipótesis, procedimiento, resultados y conclusiones.
+                                </p>
+                                
+                                <div class="task-tags">
+                                    <span class="tag">Laboratorio</span>
+                                    <span class="tag">Informe</span>
+                                    <span class="tag">Vencido</span>
+                                </div>
+                            </div>
+                            
+                            <div class="task-card-footer">
+                                <div class="task-actions">
+                                    <button class="task-action-btn edit-task" aria-label="Editar tarea">
+                                        <i class="fas fa-edit" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="task-action-btn delete-task" aria-label="Eliminar tarea">
+                                        <i class="fas fa-trash" aria-hidden="true"></i>
+                                    </button>
+                                    <button class="task-action-btn share-task" aria-label="Compartir tarea">
+                                        <i class="fas fa-share" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <div class="task-status">
+                                    <span class="status-badge overdue">Vencido</span>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                    
+                    <!-- Paginación -->
+                    <nav class="pagination" aria-label="Paginación de tareas">
+                        <button class="pagination-btn" disabled aria-label="Página anterior">
+                            <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <span class="pagination-info" aria-live="polite">
+                            Página <span id="current-page">1</span> de <span id="total-pages">3</span>
+                        </span>
+                        <button class="pagination-btn" aria-label="Página siguiente">
+                            <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                        </button>
+                        <span class="pagination-summary">
+                            Mostrando <span id="tasks-shown">4</span> de <span id="total-tasks-list">12</span> tareas
+                        </span>
+                    </nav>
+                </section>
+
+                <!-- Panel derecho: Calendario y Formulario -->
+                <aside class="tasks-sidebar" aria-label="Panel lateral de tareas">
+                    <!-- Minicalendario -->
+                    <section class="sidebar-section" aria-labelledby="mini-calendar-title">
+                        <h3 id="mini-calendar-title"><i class="fas fa-calendar" aria-hidden="true"></i> Próximos Vencimientos</h3>
+                        <div class="mini-calendar">
+                            <div class="calendar-header">
+                                <button class="calendar-nav-btn" aria-label="Mes anterior">
+                                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                                </button>
+                                <h4>Octubre 2023</h4>
+                                <button class="calendar-nav-btn" aria-label="Mes siguiente">
+                                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            
+                            <div class="calendar-days-grid" role="grid" aria-label="Días del mes">
+                                <!-- Días con tareas pendientes -->
+                                <div class="calendar-day" role="gridcell">
+                                    <span class="day-number">15</span>
+                                    <span class="day-indicator has-tasks" aria-label="1 tarea pendiente"></span>
+                                </div>
+                                <div class="calendar-day" role="gridcell">
+                                    <span class="day-number">16</span>
+                                    <span class="day-indicator has-tasks" aria-label="2 tareas pendientes"></span>
+                                </div>
+                                <div class="calendar-day current-day" role="gridcell" aria-current="date">
+                                    <span class="day-number">17</span>
+                                    <span class="day-indicator today" aria-label="Hoy"></span>
+                                </div>
+                                <div class="calendar-day" role="gridcell">
+                                    <span class="day-number">18</span>
+                                    <span class="day-indicator completed-tasks" aria-label="Tareas completadas"></span>
+                                </div>
+                                <!-- Más días... -->
+                            </div>
+                        </div>
+                        
+                        <div class="upcoming-deadlines">
+                            <h4>Próximas fechas límite</h4>
+                            <ul class="deadlines-list" aria-label="Lista de próximas fechas límite">
+                                <li>
+                                    <span class="deadline-date">15 Oct</span>
+                                    <span class="deadline-task">Matemáticas: Álgebra</span>
+                                </li>
+                                <li>
+                                    <span class="deadline-date">16 Oct</span>
+                                    <span class="deadline-task">Historia: Capítulo 5</span>
+                                </li>
+                                <li>
+                                    <span class="deadline-date">22 Oct</span>
+                                    <span class="deadline-task">Inglés: Presentación</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+                    
+                    <!-- Formulario para nueva tarea (inicialmente oculto) -->
+                    <section class="sidebar-section new-task-form-section" id="new-task-form-section" hidden>
+                        <h3><i class="fas fa-plus-circle" aria-hidden="true"></i> Nueva Tarea</h3>
+                        <form id="task-form" class="task-form" novalidate>
+                            <div class="form-group">
+                                <label for="task-title">Título de la tarea *</label>
+                                <input type="text" id="task-title" name="task-title" required 
+                                       aria-required="true"
+                                       placeholder="Ej: Matemáticas - Ejercicios de álgebra">
+                                <div class="error-message" id="title-error"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="task-subject">Materia *</label>
+                                <select id="task-subject" name="task-subject" required aria-required="true">
+                                    <option value="">Seleccionar materia</option>
+                                    <option value="matematicas">Matemáticas</option>
+                                    <option value="historia">Historia</option>
+                                    <option value="ciencias">Ciencias</option>
+                                    <option value="literatura">Literatura</option>
+                                    <option value="ingles">Inglés</option>
+                                    <option value="arte">Arte</option>
+                                    <option value="educacion-fisica">Educación Física</option>
+                                </select>
+                                <div class="error-message" id="subject-error"></div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="task-due-date">Fecha de vencimiento *</label>
+                                    <input type="date" id="task-due-date" name="task-due-date" required
+                                           aria-required="true"
+                                           min="2023-10-01">
+                                    <div class="error-message" id="date-error"></div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="task-priority">Prioridad *</label>
+                                    <select id="task-priority" name="task-priority" required aria-required="true">
+                                        <option value="">Seleccionar prioridad</option>
+                                        <option value="high">Alta</option>
+                                        <option value="medium">Media</option>
+                                        <option value="low">Baja</option>
+                                    </select>
+                                    <div class="error-message" id="priority-error"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="task-description">Descripción</label>
+                                <textarea id="task-description" name="task-description" 
+                                          rows="4"
+                                          placeholder="Describe los detalles de la tarea..."></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="task-tags">Etiquetas</label>
+                                <input type="text" id="task-tags" name="task-tags"
+                                       placeholder="Separadas por comas (ej: examen, proyecto, grupo)">
+                                <div class="help-text">Presiona Enter después de cada etiqueta</div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-save" aria-hidden="true"></i> Guardar Tarea
+                                </button>
+                                <button type="button" id="cancel-task-btn" class="btn-secondary">
+                                    Cancelar
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+                    
+                    <!-- Estadísticas de materias -->
+                    <section class="sidebar-section" aria-labelledby="subjects-stats-title">
+                        <h3 id="subjects-stats-title"><i class="fas fa-chart-pie" aria-hidden="true"></i> Tareas por Materia</h3>
+                        <div class="subjects-stats">
+                            <div class="subject-stat">
+                                <div class="subject-info">
+                                    <span class="subject-name">Matemáticas</span>
+                                    <span class="subject-count">3 tareas</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%" aria-label="60% completado"></div>
+                                </div>
+                            </div>
+                            <div class="subject-stat">
+                                <div class="subject-info">
+                                    <span class="subject-name">Historia</span>
+                                    <span class="subject-count">2 tareas</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 40%" aria-label="40% completado"></div>
+                                </div>
+                            </div>
+                            <div class="subject-stat">
+                                <div class="subject-info">
+                                    <span class="subject-name">Ciencias</span>
+                                    <span class="subject-count">2 tareas</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 20%" aria-label="20% completado"></div>
+                                </div>
+                            </div>
+                            <div class="subject-stat">
+                                <div class="subject-info">
+                                    <span class="subject-name">Literatura</span>
+                                    <span class="subject-count">3 tareas</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 80%" aria-label="80% completado"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+            
+            <!-- Modal de confirmación (oculto por defecto) -->
+            <dialog id="confirm-dialog" class="modal" aria-labelledby="dialog-title">
+                <div class="modal-content">
+                    <h3 id="dialog-title">Confirmar acción</h3>
+                    <p id="dialog-message">¿Estás seguro de que quieres realizar esta acción?</p>
+                    <div class="modal-actions">
+                        <button id="dialog-confirm-btn" class="btn-primary">Confirmar</button>
+                        <button id="dialog-cancel-btn" class="btn-secondary">Cancelar</button>
+                    </div>
+                </div>
+            </dialog>
+        </main>
+
+        <footer role="contentinfo">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Accesibilidad</h3>
+                    <p>Este sitio cumple con WCAG 2.2 Nivel AA</p>
+                    <p>Relación de contraste: ≥ 4.5:1</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Atajos de teclado para tareas</h3>
+                    <ul>
+                        <li><kbd>N</kbd> - Nueva tarea</li>
+                        <li><kbd>F</kbd> - Enfocar búsqueda</li>
+                        <li><kbd>Escape</kbd> - Cancelar/Cerrar</li>
+                        <li><kbd>Ctrl + Enter</kbd> - Guardar tarea</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="#main-content">Volver arriba</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Agenda Escolar Accesible - Proyecto educativo</p>
+                <p class="wcag-badge">
+                    <i class="fas fa-universal-access" aria-hidden="true"></i>
+                    Conformidad WCAG 2.2 AA
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/main.js"></script>
+    <script src="scripts/tasks.js"></script>
+</body>
+</html>

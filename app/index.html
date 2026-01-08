@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Escolar - Inicio de sesión</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/accessibility.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Skip link para navegación por teclado -->
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+    
+    <div class="container">
+        <!-- Header con navegación -->
+        <header role="banner">
+            <nav aria-label="Navegación principal">
+                <ul class="nav-list">
+                    <li><a href="index.html" aria-current="page" class="nav-link">Inicio</a></li>
+                    <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                    <li><a href="tareas.html" class="nav-link">Tareas</a></li>
+                    <li>
+                        <button id="theme-toggle" class="theme-toggle" aria-label="Cambiar entre modo claro y oscuro">
+                            <i class="fas fa-moon" aria-hidden="true"></i>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="logo-header">
+                <h1><i class="fas fa-calendar-alt" aria-hidden="true"></i> Agenda Escolar Accesible</h1>
+                <p class="tagline">Organiza tu vida académica de forma inclusiva</p>
+            </div>
+        </header>
+
+        <main id="main-content" role="main">
+            <div class="content-wrapper">
+                <!-- Sección de información -->
+                <section class="info-section" aria-labelledby="accesibilidad-title">
+                    <h2 id="accesibilidad-title">Agenda Escolar Accesible</h2>
+                    <p>Esta aplicación cumple con los principios de accesibilidad WCAG 2.2 para garantizar que todos los estudiantes puedan utilizarla sin barreras.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-keyboard" aria-hidden="true"></i>
+                            <h3>Navegación por teclado</h3>
+                            <p>Totalmente navegable usando solo el teclado (Tab, Shift+Tab, Enter, Espacio)</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                            <h3>Alto contraste</h3>
+                            <p>Modo claro y oscuro con relación de contraste mínimo 4.5:1</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-universal-access" aria-hidden="true"></i>
+                            <h3>Lectores de pantalla</h3>
+                            <p>Compatible con NVDA, JAWS, VoiceOver y otros lectores de pantalla</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Formulario de inicio de sesión -->
+                <section class="form-section" aria-labelledby="login-title">
+                    <div class="form-container">
+                        <h2 id="login-title">Iniciar Sesión</h2>
+                        <p>Ingresa tus credenciales para acceder a tu agenda escolar</p>
+                        
+                        <form id="login-form" novalidate>
+                            <div class="form-group">
+                                <label for="email">Correo electrónico:</label>
+                                <input type="email" id="email" name="email" required 
+                                       aria-required="true"
+                                       aria-describedby="email-help">
+                                <div id="email-help" class="help-text">Ejemplo: estudiante@escuela.edu</div>
+                                <div class="error-message" id="email-error" role="alert"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password">Contraseña:</label>
+                                <div class="password-container">
+                                    <input type="password" id="password" name="password" required 
+                                           aria-required="true"
+                                           aria-describedby="password-help">
+                                    <button type="button" id="toggle-password" class="password-toggle" 
+                                            aria-label="Mostrar contraseña">
+                                        <i class="fas fa-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                                <div id="password-help" class="help-text">Mínimo 8 caracteres, con letras y números</div>
+                                <div class="error-message" id="password-error" role="alert"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="checkbox" id="remember" name="remember">
+                                <label for="remember">Recordar mi sesión</label>
+                            </div>
+                            
+                            <button type="submit" class="btn-primary">
+                                <span>Iniciar Sesión</span>
+                                <i class="fas fa-sign-in-alt" aria-hidden="true"></i>
+                            </button>
+                            
+                            <div class="form-links">
+                                <a href="#" class="link">¿Olvidaste tu contraseña?</a>
+                                <a href="#" class="link">Crear una cuenta nueva</a>
+                            </div>
+                        </form>
+                        
+                        <!-- Demo credentials para facilitar pruebas -->
+                        <div class="demo-credentials" role="note" aria-label="Credenciales de demostración">
+                            <h3>Credenciales de demostración:</h3>
+                            <p><strong>Email:</strong> estudiante@demo.com</p>
+                            <p><strong>Contraseña:</strong> Demo1234</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <footer role="contentinfo">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Accesibilidad</h3>
+                    <p>Este sitio cumple con WCAG 2.2 Nivel AA</p>
+                    <p>Relación de contraste: ≥ 4.5:1</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Navegación por teclado</h3>
+                    <ul>
+                        <li><kbd>Tab</kbd> - Navegar entre elementos</li>
+                        <li><kbd>Shift + Tab</kbd> - Navegar hacia atrás</li>
+                        <li><kbd>Enter</kbd> - Activar enlaces/botones</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces rápidos</h3>
+                    <ul>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="tareas.html">Gestión de tareas</a></li>
+                        <li><a href="#main-content">Volver al inicio</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Agenda Escolar Accesible - Proyecto educativo</p>
+                <p class="wcag-badge">
+                    <i class="fas fa-universal-access" aria-hidden="true"></i>
+                    Conformidad WCAG 2.2 AA
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/validation.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

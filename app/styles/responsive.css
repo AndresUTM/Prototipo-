@@ -1,0 +1,188 @@
+/* Responsive design para Agenda Escolar */
+
+/* Tablet y pantallas medianas (768px - 1024px) */
+@media screen and (max-width: 1024px) {
+    .content-wrapper {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+    
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Teléfonos grandes (576px - 768px) */
+@media screen and (max-width: 768px) {
+    .container {
+        padding: 0 var(--spacing-sm);
+    }
+    
+    .nav-list {
+        justify-content: center;
+    }
+    
+    .logo-header h1 {
+        font-size: var(--font-size-xl);
+        flex-direction: column;
+        gap: var(--spacing-xs);
+    }
+    
+    .info-section, .form-section {
+        padding: var(--spacing-lg);
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+    }
+    
+    .feature {
+        padding: var(--spacing-sm);
+    }
+    
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-lg);
+    }
+}
+
+/* Teléfonos pequeños (hasta 576px) */
+@media screen and (max-width: 576px) {
+    :root {
+        --spacing-xl: 1.5rem;
+        --spacing-lg: 1.25rem;
+        --spacing-md: 1rem;
+    }
+    
+    .nav-list {
+        flex-direction: column;
+        align-items: center;
+        gap: var(--spacing-xs);
+    }
+    
+    .nav-link {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .logo-header h1 {
+        font-size: var(--font-size-lg);
+    }
+    
+    .tagline {
+        font-size: var(--font-size-base);
+    }
+    
+    main {
+        padding: var(--spacing-lg) 0;
+    }
+    
+    .info-section, .form-section {
+        padding: var(--spacing-md);
+    }
+    
+    .info-section h2, .form-section h2 {
+        font-size: var(--font-size-xl);
+    }
+    
+    .form-container {
+        max-width: 100%;
+    }
+    
+    .btn-primary {
+        padding: var(--spacing-sm);
+    }
+    
+    /* Mejora de accesibilidad en móviles */
+    input[type="email"],
+    input[type="password"],
+    input[type="text"],
+    select,
+    textarea {
+        font-size: 16px; /* Previene el zoom en iOS */
+    }
+    
+    /* Asegurar que los botones sean fácilmente tocables */
+    button,
+    .btn-primary,
+    .nav-link {
+        min-height: 44px;
+        min-width: 44px;
+    }
+    
+    /* Mejorar espaciado para lectura en móviles */
+    p, li {
+        line-height: 1.8;
+    }
+}
+
+/* Orientación landscape en móviles */
+@media screen and (max-height: 500px) and (orientation: landscape) {
+    .container {
+        min-height: auto;
+    }
+    
+    .logo-header {
+        margin-top: var(--spacing-xs);
+    }
+    
+    .logo-header h1 {
+        font-size: var(--font-size-lg);
+    }
+    
+    .content-wrapper {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-md);
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-xs);
+    }
+    
+    .feature {
+        padding: var(--spacing-xs);
+    }
+    
+    .feature h3 {
+        font-size: var(--font-size-sm);
+    }
+}
+
+/* Pantallas de alta resolución (retina) */
+@media screen and (-webkit-min-device-pixel-ratio: 2),
+       screen and (min-resolution: 192dpi) {
+    /* Mejora de bordes y sombras para pantallas retina */
+    .info-section, .form-section {
+        box-shadow: var(--shadow-lg);
+    }
+}
+
+/* Impresión */
+@media print {
+    .nav-list,
+    .theme-toggle,
+    .form-links,
+    .demo-credentials,
+    footer {
+        display: none;
+    }
+    
+    .container {
+        padding: 0;
+    }
+    
+    .content-wrapper {
+        display: block;
+    }
+    
+    .info-section, .form-section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        page-break-inside: avoid;
+    }
+}
